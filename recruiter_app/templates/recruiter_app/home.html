@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Portal</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #87ceeb, #b0e0e6);
+      color: #1f3c4d;
+    }
+
+    /* ================= NAVBAR ================= */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 18px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      margin-left: 20px;
+      padding: 8px 18px;
+      border-radius: 8px;
+      color: #1f3c4d;
+      background: rgba(255,255,255,0.3);
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      background: rgba(31,140,190,0.25);
+      transform: translateY(-2px);
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      margin-top: 140px;
+      text-align: center;
+      padding: 80px 20px;
+      animation: fadeUp 1s ease;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .hero-buttons {
+      margin-top: 30px;
+    }
+
+    .hero-buttons a {
+      text-decoration: none;
+    }
+
+    .btn {
+      padding: 12px 25px;
+      margin: 10px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .btn-recruiter {
+      background: #1e3c72;
+      color: white;
+    }
+
+    .btn-candidate {
+      background: #00c6ff;
+      color: white;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= COMPANY GRID ================= */
+    .companies {
+      padding: 80px 60px;
+    }
+
+    .companies h2 {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 25px;
+    }
+
+    .company-card {
+      height: 120px;
+      background: rgba(255,255,255,0.35);
+      backdrop-filter: blur(14px);
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: 0.4s;
+    }
+
+    .company-card:hover {
+      transform: translateY(-8px) scale(1.05);
+    }
+
+    .company-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 15px;
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      margin-top: 80px;
+      padding: 30px;
+      text-align: center;
+      background: rgba(255,255,255,0.35);
+      backdrop-filter: blur(14px);
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1100px) {
+      .grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .hero h1 { font-size: 30px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">JobPortal</div>
+    <div class="nav-links">
+      <a href="{% url 'homepage' %}">Home</a>
+      <a href="{% url 'recruiter_portal' %}">Recruiter</a>
+      <a href="{% url 'candidate_portal' %}">Candidate</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Build Your Career With Confidence</h1>
+    <p>Discover opportunities from top companies.</p>
+
+    <div class="hero-buttons">
+      <a href="/recruiter/">
+        <button class="btn btn-recruiter">Recruiter Portal</button>
+      </a>
+
+      <a href="{% url 'candidate_portal' %}">
+        <button class="btn btn-candidate">Candidate Portal</button>
+      </a>
+    </div>
+  </section>
+
+  <!-- COMPANIES -->
+  <section class="companies">
+    <h2>Trusted by Leading Companies</h2>
+    <div class="grid">
+      <!-- keep your images same -->
+      <div class="company-card"><img src="https://1000logos.net/wp-content/uploads/2021/09/Cognizant-Logo.jpg"></div>
+      <div class="company-card"><img src="https://upload.wikimedia.org/wikipedia/wikimania2007/6/63/GoogleLogo.jpg"></div>
+      <div class="company-card"><img src="https://1000logos.net/wp-content/uploads/2019/08/Deloitte-Logo.jpg"></div>
+      <div class="company-card"><img src="https://images.samsung.com/is/image/samsung/assets/us/about-us/brand/logo/mo/360_197_1.png"></div>
+      <div class="company-card"><img src="https://static.vecteezy.com/system/resources/thumbnails/019/136/319/small/amazon-logo-amazon-icon-free-free-vector.jpg"></div>
+      <div class="company-card"><img src="https://live.staticflickr.com/2903/14450002600_3752cc2c67_b.jpg"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 JobPortal. Connecting Talent With Opportunity.</p>
+  </footer>
+
+</body>
+</html>
